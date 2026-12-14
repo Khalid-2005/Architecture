@@ -1,0 +1,17 @@
+flowchart LR
+    Customer[Customer] -->|POST /orders| OrderController
+
+    subgraph OrdersService["Orders Service — Team 2"]
+        OrderController --> OrderService
+        OrderService --> RestaurantClient
+        OrderService --> OrderRepository
+        OrderRepository --> OrdersDB[(Orders Database)]
+    end
+
+    RestaurantClient -->|HTTP GET /menu/price| RestaurantController
+
+    subgraph RestaurantService["Restaurant Service — Team 1"]
+        RestaurantController --> RestaurantLogic[Restaurant Service Logic]
+        RestaurantLogic --> MenuRepository
+        MenuRepository --> RestaurantDB[(Restaurant Database)]
+    end
